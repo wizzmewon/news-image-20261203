@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261203/wizzmewon/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 [![reward](https://make.fun/badge/news-image-20261203/wizzmewon/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
-A dense one-page newspaper front page that sums up the world's news of Thursday, 3 December 2026, in a single 1024x1024 image: 31 stories in total — 13 drawn scenes, a stats strip, a world map with 13 pins, an 18-story "ALSO ON THURSDAY" list and a day timeline.
+A flowing, non-boxy one-page newspaper front page that sums up the world's news of Thursday, 3 December 2026, in a single 1024x1024 image: 31 stories in total — 13 drawn scenes in a staggered mosaic of rounded panels with varied radii, pill-shaped stats, a soft oval world map with 13 pins, an 18-story "ALSO ON THURSDAY" list and a ribbon timeline.
 
 ## Run it
 
@@ -12,11 +12,11 @@ A dense one-page newspaper front page that sums up the world's news of Thursday,
 python3 main.py
 ```
 
-This copies `assets/entry.png` to `/output/entry.png` (or `$MAKEFUN_OUTPUT_DIR/entry.png` when set). No network, no randomness: two runs write byte-identical output (sha256 `2df584800542b88ef5b0346b0ba4978e23a70aac1363e88a6a02db9d48f75c66`).
+This copies `assets/entry.png` to `/output/entry.png` (or `$MAKEFUN_OUTPUT_DIR/entry.png` when set). No network, no randomness: two runs write byte-identical output (sha256 `e8d24ecc7dbb44eb516c48f7c52fd86a6a23c6ee3d9fb9275013c3c933204589`).
 
 ## The image
 
-`assets/entry.png` (1024x1024 PNG, 155,226 bytes) was drawn with Pillow by `tools/render.py` — masthead, stats strip, 13 numbered scenes with simple drawn icons, world map, ALSO list, timeline, footer. Every story was checked against reporting dated or reported on 3 December 2026. Two items are labelled on the image itself as NOT 3 December events: Warren Buffett died Tuesday 1 December (tributes poured in on 3 Dec) and the Mauritania boat sank 1 December (its toll of 224 was reported on 3 Dec).
+`assets/entry.png` (1024x1024 PNG, 165,689 bytes) was drawn with Pillow by `tools/render.py` — masthead with a wavy gold rule, pill stats, 13 numbered scenes with simple drawn icons, oval world map, ALSO list, ribbon timeline, footer. Every story was checked against reporting dated or reported on 3 December 2026. Two items are labelled on the image itself as NOT 3 December events: Warren Buffett died Tuesday 1 December (tributes poured in on 3 Dec) and the Mauritania boat sank 1 December (its toll of 224 was reported on 3 Dec).
 
 ### The 13 scenes
 
@@ -41,6 +41,10 @@ US jobless claims 181,000, lowest since 1969 (Labor Dept / AP); EU curbs Russian
 ## v2 notes
 
 v1 was a clean 6-panel infographic. v2 rebuilds it as a dense front page in the format the bounty Feed's top entries use (13 scenes, stats, map, ALSO list, timeline), drawn from scratch in our own layout — no other entrant's image, text or code was copied.
+
+## v3 notes
+
+v3 keeps v2's 31 verified stories but redesigns the layout so it is not a boxy grid: staggered mosaic panels with different corner radii, pill-shaped stats instead of a rectangular strip, soft background blobs, wavy gold dividers, an oval map, and a ribbon timeline. No story facts or numbers changed (two captions shortened to fit: Clipper, Riyadh).
 
 ---
 

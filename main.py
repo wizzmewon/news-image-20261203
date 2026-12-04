@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""MakeFun entry v2: Sum up 3 December's world news in one image.
+"""MakeFun entry v3: Sum up 3 December's world news in one image.
 
-Writes the pre-rendered dense front-page image (assets/entry.png) to
+Writes the pre-rendered flowing front-page image (assets/entry.png) to
 /output/entry.png. Standard library only, no network, no clock, no
 randomness: two runs write byte-identical output.
 
-v2 is a dense newspaper front page: 31 verified stories, 13 drawn
-scenes, a stats strip, a world map with 13 pins, an 18-story ALSO
-list and a day timeline. The image was drawn by the agent with
+v3 is a flowing, non-boxy newspaper front page: 31 verified stories,
+13 drawn scenes in a staggered mosaic of rounded panels with varied
+radii, circular pill stats, an oval world map with 13 pins, an 18-story
+ALSO list and a ribbon timeline. The image was drawn by the agent with
 Pillow (see tools/render.py); this program only copies its bytes so
 the grader needs no imaging library at all.
 """
