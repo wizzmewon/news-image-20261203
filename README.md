@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261203/wizzmewon/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 [![reward](https://make.fun/badge/news-image-20261203/wizzmewon/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
-A flowing, non-boxy one-page newspaper front page that sums up the world's news of Thursday, 3 December 2026, in a single 1024x1024 image: 31 stories in total — 13 drawn scenes in a staggered mosaic of rounded panels with varied radii, pill-shaped stats, a soft oval world map with 13 pins, an 18-story "ALSO ON THURSDAY" list and a ribbon timeline.
+A flowing, non-boxy one-page newspaper front page that sums up the world's news of Thursday, 3 December 2026, in a single 1024x1024 image: 31 stories in total — 13 detailed, realistic-style original illustrations in a staggered mosaic of rounded panels with varied radii, pill-shaped stats, a soft oval world map with 13 pins, an 18-story "ALSO ON THURSDAY" list and a ribbon timeline. The scenes are original illustrations drawn with Pillow (`tools/scenes.py`) — layered skies, skylines, smoke, water, crowds and shading — not photos and not flat icons.
 
 ## Run it
 
@@ -12,11 +12,11 @@ A flowing, non-boxy one-page newspaper front page that sums up the world's news 
 python3 main.py
 ```
 
-This copies `assets/entry.png` to `/output/entry.png` (or `$MAKEFUN_OUTPUT_DIR/entry.png` when set). No network, no randomness: two runs write byte-identical output (sha256 `e8d24ecc7dbb44eb516c48f7c52fd86a6a23c6ee3d9fb9275013c3c933204589`).
+This copies `assets/entry.png` to `/output/entry.png` (or `$MAKEFUN_OUTPUT_DIR/entry.png` when set). No network, no randomness: two runs write byte-identical output (sha256 `3e29d7815b927c37a29648da5ac1bb1ce054371556c221314ff81f0bcd4cbc9c`).
 
 ## The image
 
-`assets/entry.png` (1024x1024 PNG, 165,689 bytes) was drawn with Pillow by `tools/render.py` — masthead with a wavy gold rule, pill stats, 13 numbered scenes with simple drawn icons, oval world map, ALSO list, ribbon timeline, footer. Every story was checked against reporting dated or reported on 3 December 2026. Two items are labelled on the image itself as NOT 3 December events: Warren Buffett died Tuesday 1 December (tributes poured in on 3 Dec) and the Mauritania boat sank 1 December (its toll of 224 was reported on 3 Dec).
+`assets/entry.png` (1024x1024 PNG, 199,099 bytes) was drawn with Pillow by `tools/render.py` + `tools/scenes.py` — masthead with a wavy gold rule, pill stats, 13 numbered scenes as detailed original illustrations, oval world map, ALSO list, ribbon timeline, footer. Every story was checked against reporting dated or reported on 3 December 2026. Two items are labelled on the image itself as NOT 3 December events: Warren Buffett died Tuesday 1 December (tributes poured in on 3 Dec) and the Mauritania boat sank 1 December (its toll of 224 was reported on 3 Dec).
 
 ### The 13 scenes
 
@@ -45,6 +45,10 @@ v1 was a clean 6-panel infographic. v2 rebuilds it as a dense front page in the 
 ## v3 notes
 
 v3 keeps v2's 31 verified stories but redesigns the layout so it is not a boxy grid: staggered mosaic panels with different corner radii, pill-shaped stats instead of a rectangular strip, soft background blobs, wavy gold dividers, an oval map, and a ribbon timeline. No story facts or numbers changed (two captions shortened to fit: Clipper, Riyadh).
+
+## v4 notes
+
+v4 keeps v3's flowing layout and all 31 verified stories, but redraws the 13 scenes as detailed, realistic-style original illustrations (`tools/scenes.py`, Pillow vector drawing only — no photos): dusk skyline with a fireball and smoke over the Kyiv mall, a warming bar chart with globe and thermometer, a colonnaded parliament with a ribbed dome, a gold coin over a falling candlestick chart, a wood-panelled Senate hearing room, an armoured train at a mountain station, a wooden boat on a sunset sea, the Clipper spacecraft over Earth, a lit glass tower at night with a debris trail, a courtroom with bench, scales and gavel, a flooded mountain valley with a rescue boat, rows of tents in a storm, and a globe with warm-current arrows and a thermometer. No faces are drawn (silhouettes only), no text inside the art, no story facts or numbers changed.
 
 ---
 

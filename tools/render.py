@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Render v3: flowing, non-boxy 3 December 2026 world-news front page, 1024x1024 PNG.
+"""Render v4: flowing, non-boxy 3 December 2026 world-news front page, 1024x1024 PNG.
+Scenes are detailed, realistic-style original illustrations (tools/scenes.py),
 Pillow primitives + DejaVu fonts only. No photos, no logos, no network.
 Same 31 verified stories as v2: 13 drawn scenes + 18 in the ALSO list,
 stats, world map with 13 pins, day timeline. The layout is a staggered
@@ -10,6 +11,9 @@ python3 render.py  writes assets/entry.png next to the repo dir.
 import math
 import os
 from PIL import Image, ImageDraw, ImageFont
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scenes import paint_scene
 
 W, H = 1024, 1024
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -108,88 +112,10 @@ for i, (num, lab, col) in enumerate(STATS):
 
 # ---------- icons: drawn inside a rounded blob, never a rectangle band ----------
 def icon(x, y, w, h, kind, accent):
-    d.rounded_rectangle([x, y, x + w, y + h], radius=min(24, h // 2), fill=accent)
-    cx0, cy0 = x + w // 2, y + h // 2
-    if kind == "burst":
-        pts = []
-        for k in range(16):
-            ang = math.pi * k / 8
-            rad = 26 if k % 2 == 0 else 14
-            pts.append((cx0 + rad * math.cos(ang), cy0 - 6 + rad * math.sin(ang)))
-        d.polygon(pts, fill=(255, 176, 32), outline=(120, 20, 20))
-        d.rectangle([cx0 - 34, cy0 + 14, cx0 + 34, cy0 + 26], fill=(40, 44, 58))
-        d.rectangle([cx0 - 24, cy0 + 18, cx0 - 14, cy0 + 22], fill=(255, 220, 120))
-        d.rectangle([cx0 + 4, cy0 + 18, cx0 + 24, cy0 + 22], fill=(255, 220, 120))
-    elif kind == "thermo":
-        d.ellipse([cx0 - 26, cy0 - 26, cx0 + 26, cy0 + 26], fill=(255, 240, 200))
-        d.rectangle([cx0 - 5, cy0 - 20, cx0 + 5, cy0 + 8], fill=RED)
-        d.ellipse([cx0 - 10, cy0 + 2, cx0 + 10, cy0 + 22], fill=RED)
-        d.rectangle([cx0 - 2, cy0 - 20, cx0 + 2, cy0 + 8], fill=WHITE)
-    elif kind == "dome":
-        d.polygon([(cx0 - 28, cy0 - 2), (cx0, cy0 - 26), (cx0 + 28, cy0 - 2)], fill=WHITE)
-        d.rectangle([cx0 - 32, cy0 - 2, cx0 + 32, cy0 + 4], fill=WHITE)
-        for k in range(-2, 3):
-            d.rectangle([cx0 + k * 13 - 3, cy0 + 6, cx0 + k * 13 + 3, cy0 + 24], fill=WHITE)
-    elif kind == "bitcoin":
-        d.ellipse([cx0 - 24, cy0 - 24, cx0 + 24, cy0 + 24], fill=(255, 255, 255))
-        cx(cx0, cy0 + 1, "B", SANS_B(34), (247, 147, 26))
-    elif kind == "chip":
-        d.rectangle([cx0 - 22, cy0 - 22, cx0 + 22, cy0 + 22], fill=WHITE, outline=NAVY, width=2)
-        for k in range(-1, 2):
-            d.rectangle([cx0 + k * 15 - 3, cy0 - 30, cx0 + k * 15 + 3, cy0 - 22], fill=WHITE)
-            d.rectangle([cx0 + k * 15 - 3, cy0 + 22, cx0 + k * 15 + 3, cy0 + 30], fill=WHITE)
-        cx(cx0, cy0 + 1, "AI", SANS_B(15), NAVY)
-    elif kind == "train":
-        d.rectangle([cx0 - 34, cy0 - 18, cx0 + 34, cy0 + 20], fill=(30, 90, 60))
-        d.rectangle([cx0 - 26, cy0 - 12, cx0 - 6, cy0 + 2], fill=(180, 220, 255))
-        d.rectangle([cx0 + 6, cy0 - 12, cx0 + 26, cy0 + 2], fill=(180, 220, 255))
-        d.ellipse([cx0 - 20, cy0 + 8, cx0 - 8, cy0 + 18], fill=(40, 40, 40))
-        d.ellipse([cx0 + 8, cy0 + 8, cx0 + 20, cy0 + 18], fill=(40, 40, 40))
-        d.line([cx0 - 40, cy0 + 26, cx0 + 40, cy0 + 26], fill=(60, 60, 60), width=3)
-    elif kind == "boat":
-        d.polygon([(cx0 - 30, cy0 + 4), (cx0 + 30, cy0 + 4), (cx0 + 20, cy0 + 22),
-                   (cx0 - 20, cy0 + 22)], fill=(120, 70, 20))
-        d.rectangle([cx0 - 2, cy0 - 24, cx0 + 2, cy0 + 4], fill=(80, 50, 10))
-        d.polygon([(cx0 + 2, cy0 - 24), (cx0 + 24, cy0 - 4), (cx0 + 2, cy0 - 4)], fill=WHITE)
-        d.arc([cx0 - 38, cy0 + 22, cx0 - 10, cy0 + 32], 0, 180, fill=BLUE, width=2)
-        d.arc([cx0 + 10, cy0 + 22, cx0 + 38, cy0 + 32], 0, 180, fill=BLUE, width=2)
-    elif kind == "rocket":
-        d.ellipse([cx0 - 30, cy0 - 30, cx0 + 30, cy0 + 30], fill=(20, 40, 90))
-        d.ellipse([cx0 - 12, cy0 - 6, cx0 + 12, cy0 + 18], fill=(80, 140, 220))
-        d.polygon([(cx0 - 4, cy0 - 26), (cx0 + 4, cy0 - 26), (cx0, cy0 - 12)], fill=WHITE)
-        d.rectangle([cx0 - 14, cy0 - 12, cx0 + 14, cy0 + 6], fill=WHITE)
-        d.polygon([(cx0 - 14, cy0 - 6), (cx0 - 24, cy0 + 8), (cx0 - 14, cy0 + 6)], fill=(200, 200, 200))
-        d.polygon([(cx0 + 14, cy0 - 6), (cx0 + 24, cy0 + 8), (cx0 + 14, cy0 + 6)], fill=(200, 200, 200))
-    elif kind == "tower":
-        d.rectangle([cx0 - 10, cy0 - 26, cx0 + 10, cy0 + 24], fill=(60, 70, 90))
-        d.rectangle([cx0 - 16, cy0 - 26, cx0 + 16, cy0 - 20], fill=(60, 70, 90))
-        for yy in range(-16, 22, 10):
-            d.rectangle([cx0 - 6, cy0 + yy, cx0 + 6, cy0 + yy + 5], fill=(255, 220, 120))
-        pts = []
-        for k in range(12):
-            ang = math.pi * k / 6
-            rad = 12 if k % 2 == 0 else 6
-            pts.append((cx0 - 26 + rad * math.cos(ang), cy0 - 18 + rad * math.sin(ang)))
-        d.polygon(pts, fill=(255, 176, 32))
-    elif kind == "gavel":
-        d.rectangle([cx0 - 24, cy0 - 14, cx0 + 8, cy0 - 2], fill=(90, 60, 20))
-        d.rectangle([cx0 - 28, cy0 - 18, cx0 - 20, cy0 + 2], fill=(120, 80, 30))
-        d.rectangle([cx0 + 8, cy0 - 14, cx0 + 14, cy0 - 2], fill=(120, 80, 30))
-        d.line([cx0 + 10, cy0 - 8, cx0 + 26, cy0 + 14], fill=(90, 60, 20), width=4)
-        d.rectangle([cx0 - 28, cy0 + 18, cx0 + 28, cy0 + 24], fill=(90, 60, 20))
-    elif kind == "waves":
-        for yy in (-14, 0, 14):
-            d.arc([cx0 - 32, cy0 + yy - 8, cx0 - 4, cy0 + yy + 8], 180, 360, fill=WHITE, width=3)
-            d.arc([cx0 + 2, cy0 + yy - 8, cx0 + 30, cy0 + yy + 8], 180, 360, fill=WHITE, width=3)
-    elif kind == "tents":
-        d.polygon([(cx0 - 30, cy0 + 20), (cx0 - 6, cy0 - 14), (cx0 + 18, cy0 + 20)], fill=WHITE)
-        d.polygon([(cx0 - 2, cy0 + 20), (cx0 + 16, cy0 - 4), (cx0 + 34, cy0 + 20)], fill=(220, 220, 220))
-        d.line([cx0 - 34, cy0 + 24, cx0 + 38, cy0 + 24], fill=WHITE, width=2)
-    elif kind == "globe":
-        d.ellipse([cx0 - 26, cy0 - 26, cx0 + 26, cy0 + 26], fill=(80, 140, 220))
-        d.ellipse([cx0 - 14, cy0 - 18, cx0 + 2, cy0 - 2], fill=(60, 160, 90))
-        d.ellipse([cx0 + 2, cy0 + 4, cx0 + 16, cy0 + 20], fill=(60, 160, 90))
-        d.rectangle([cx0 - 26, cy0 + 14, cx0 + 26, cy0 + 18], fill=(255, 120, 60))
+    """Detailed scene illustration (see tools/scenes.py): original,
+    realistic-style art drawn with Pillow primitives only — no photos."""
+    paint_scene(img, x, y, w, h, kind, accent)
+
 
 # ---------- scenes (same 31-story content as v2) ----------
 SCENES = [

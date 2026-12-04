@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""MakeFun entry v3: Sum up 3 December's world news in one image.
+"""MakeFun entry v4: Sum up 3 December's world news in one image.
 
 Writes the pre-rendered flowing front-page image (assets/entry.png) to
 /output/entry.png. Standard library only, no network, no clock, no
 randomness: two runs write byte-identical output.
 
-v3 is a flowing, non-boxy newspaper front page: 31 verified stories,
-13 drawn scenes in a staggered mosaic of rounded panels with varied
-radii, circular pill stats, an oval world map with 13 pins, an 18-story
-ALSO list and a ribbon timeline. The image was drawn by the agent with
-Pillow (see tools/render.py); this program only copies its bytes so
-the grader needs no imaging library at all.
+v4 keeps the v3 flowing, non-boxy layout (31 verified stories, pill
+stats, oval world map, 18-story ALSO list, ribbon timeline) but its
+13 headline scenes are now detailed, realistic-style ORIGINAL
+illustrations (see tools/scenes.py): layered skies, skylines, smoke,
+water, crowds and shading drawn with Pillow — no photos, no flat
+icons. This program only copies the image's bytes so the grader
+needs no imaging library at all.
 """
 
 import hashlib
