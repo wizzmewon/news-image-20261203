@@ -1,21 +1,34 @@
 #!/usr/bin/env python3
-"""MakeFun entry: Sum up 3 December's world news in one image.
+"""MakeFun entry v2: Sum up 3 December's world news in one image.
 
-Writes the pre-rendered front-page image (assets/entry.png) to
+Writes the pre-rendered dense front-page image (assets/entry.png) to
 /output/entry.png. Standard library only, no network, no clock, no
 randomness: two runs write byte-identical output.
 
-The image was drawn by the agent with Pillow (see tools/render.py);
-this program only copies its bytes so the grader needs no imaging
-library at all.
+v2 is a dense newspaper front page: 31 verified stories, 13 drawn
+scenes, a stats strip, a world map with 13 pins, an 18-story ALSO
+list and a day timeline. The image was drawn by the agent with
+Pillow (see tools/render.py); this program only copies its bytes so
+the grader needs no imaging library at all.
 """
 
 import hashlib
 import os
+import struct
 import sys
 
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 MAX_BYTES = 1_048_576
+EXPECTED_WIDTH = 1024
+EXPECTED_HEIGHT = 1024
+
+
+def png_dimensions(data):
+    """Read width/height from the PNG IHDR chunk (stdlib only)."""
+    if len(data) < 33 or data[:8] != PNG_MAGIC or data[12:16] != b"IHDR":
+        return None
+    width, height = struct.unpack(">II", data[16:24])
+    return width, height
 
 
 def main():
@@ -31,6 +44,10 @@ def main():
         return 1
     if not data.startswith(PNG_MAGIC):
         print("source image is not a PNG", file=sys.stderr)
+        return 1
+    dims = png_dimensions(data)
+    if dims != (EXPECTED_WIDTH, EXPECTED_HEIGHT):
+        print(f"source image has wrong dimensions: {dims}", file=sys.stderr)
         return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
